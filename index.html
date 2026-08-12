@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09090b">
+  <title>Casa Targaryen — MU Dark Epoch</title>
+  <meta name="description" content="Site oficial da guilda Casa Targaryen no MU Dark Epoch. Eventos, Cerco do Castelo, Arcanjo, Kundun, membros e regras.">
+  <link rel="icon" href="assets/logo-casa-targaryen.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="smoke smoke-a"></div><div class="smoke smoke-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#inicio"><img src="assets/logo-casa-targaryen.png" alt="Logo Casa Targaryen"><span>CASA TARGARYEN</span></a>
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#eventos">Eventos</a>
+      <a href="#arcanjo">Arcanjo</a>
+      <a href="#membros">Membros</a>
+      <a href="#regras">Regras</a>
+      <a href="#galeria">Galeria</a>
+    </nav>
+    <div class="auth-area"><span id="authStatus" class="auth-status">Visitante</span><button class="btn small" id="loginBtn">R5 / Admin</button></div><button class="menu-btn" id="menuBtn">☰</button>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">GUILDA • MU DARK EPOCH</p>
+        <h1>Casa <span>Targaryen</span></h1>
+        <p class="motto">O fogo e o sangue.</p>
+        <p class="lead">Uma guilda feita para jogar organizada, competir forte e distribuir as conquistas com justiça.</p>
+        <div class="actions">
+          <a class="btn primary" href="#eventos">Ver calendário</a>
+          <a class="btn ghost" href="https://chat.whatsapp.com/EHQRERp1FSy3QWNB6UEiRC" target="_blank" rel="noopener">Entrar no WhatsApp</a>
+        </div>
+      </div>
+      <div class="hero-logo"><img src="assets/logo-casa-targaryen.png" alt="Emblema da Casa Targaryen"></div>
+    </section>
+
+    <section class="stats">
+      <div><strong id="memberCount">5</strong><span>Membros</span></div>
+      <div><strong>DOM</strong><span>Cerco do Castelo</span></div>
+      <div><strong>20:30</strong><span>Horário do Brasil</span></div>
+      <div><strong>∞</strong><span>Rotatividade justa</span></div>
+    </section>
+
+    <section id="eventos" class="section">
+      <div class="section-head"><div><p class="eyebrow">AGENDA DA GUILDA</p><h2>Eventos & Calendário</h2></div>
+      <button class="btn small" id="todayBtn">Ir para hoje</button></div>
+
+      <div class="event-grid">
+        <article class="event-card featured">
+          <div class="event-icon">⚔</div>
+          <div><span class="tag red">TODO DOMINGO</span><h3>Cerco do Castelo</h3>
+          <p>Início no jogo: <b>19:30</b> • Horário do Brasil: <b>20:30</b>.</p>
+          <p class="muted">Se a Casa Targaryen se classificar, a arma do Arcanjo entra na rotação.</p></div>
+        </article>
+        <article class="event-card">
+          <div class="event-icon">☠</div>
+          <div><span class="tag gold">BOSS</span><h3>Kundun</h3>
+          <p>Controle os horários do boss e registre a próxima aparição.</p>
+          <div class="inline-form"><input id="kundunDate" type="date"><input id="kundunTime" type="time"><button class="btn small" id="saveKundun">Salvar</button></div>
+          <p id="kundunStatus" class="muted"></p></div>
+        </article>
+      </div>
+
+      <div class="calendar-wrap">
+        <div class="calendar-toolbar"><button class="btn small" id="prevMonth">‹</button><h3 id="monthTitle"></h3><button class="btn small" id="nextMonth">›</button></div>
+        <div class="weekdays"><span>DOM</span><span>SEG</span><span>TER</span><span>QUA</span><span>QUI</span><span>SEX</span><span>SÁB</span></div>
+        <div id="calendar" class="calendar"></div>
+        <div class="legend"><span><i class="dot siege"></i> Cerco</span><span><i class="dot boss"></i> Kundun</span><span><i class="dot today"></i> Hoje</span></div>
+      </div>
+    </section>
+
+    <section id="arcanjo" class="section dark-section">
+      <div class="section-head"><div><p class="eyebrow">DISTRIBUIÇÃO</p><h2>Arma do Arcanjo</h2></div>
+      <span class="cycle-badge" id="cycleBadge">Ciclo 1</span></div>
+      <p class="section-intro">A cada domingo de Cerco em que a guilda se classificar, a arma segue a ordem abaixo. Quem já recebeu fica marcado para não repetir. Quando todos receberem, a sequência reinicia.</p>
+      <div id="rotation" class="rotation"></div>
+      <div class="rotation-actions admin-only"><button class="btn primary" id="claimNext">Registrar próximo recebimento</button><button class="btn ghost" id="resetRotation">Novo ciclo</button></div>
+      <p class="muted tiny">Os dados ficam sincronizados online. Quando o R5 atualizar o site, todos os membros conectados verão a mudança.</p>
+    </section>
+
+    <section id="membros" class="section">
+      <div class="section-head"><div><p class="eyebrow">NOSSA CASA</p><h2>Membros</h2></div></div>
+      <div class="members-layout">
+        <div>
+          <div id="members" class="members"></div>
+          <div class="add-member admin-only">
+            <h3>Cadastro de membro</h3>
+            <p class="muted">O cadastro abaixo é salvo neste navegador.</p>
+            <div class="form-grid"><input id="memberName" placeholder="Nome do personagem"><input id="memberClass" placeholder="Classe (opcional)"><button class="btn primary" id="addMember">Cadastrar</button></div>
+          </div>
+        </div>
+        <aside class="notice">
+          <h3>📌 Mural da Guilda</h3>
+          <div class="admin-only"><textarea id="noticeText" placeholder="Escreva um recado para a guilda..."></textarea>
+          <button class="btn small" id="saveNotice">Publicar recado</button></div>
+          <div id="noticeList"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="regras" class="section rules-section">
+      <div class="section-head"><div><p class="eyebrow">ORGANIZAÇÃO</p><h2>📜 Regra do Leilão</h2></div></div>
+      <div class="rules">
+        <details open><summary>1️⃣ Vez de cada membro</summary><p>Seguimos uma sequência de rotatividade. Cada membro terá sua vez de preferência. Quando chegar a vez do jogador, ele escolhe o item que quiser entre os disponíveis.</p></details>
+        <details><summary>2️⃣ Respeito à preferência</summary><p>Quando o jogador estiver na sua vez de preferência, os outros membros não podem dar lance por cima do item que ele escolheu. A preferência é daquele jogador e sua escolha deve ser respeitada.</p></details>
+        <details><summary>3️⃣ Caso alguém dê lance por cima</summary><p>Se alguém desrespeitar a preferência e der um lance por cima, a diferença do valor ficará como dívida para o jogador que tinha a preferência. Anote o nome de quem deu o lance, o valor pago e calcule a diferença devida. Essa diferença deverá ser devolvida ao jogador que tinha o crédito. Se o jogador que tem o crédito tiver algum item de venda, como luva ou outro objeto, que corresponda ao valor devido, poderá combinar com a pessoa que ficou devendo para colocar esse item no leilão e receber o valor de volta.</p></details>
+        <details><summary>4️⃣ Se acontecer duas vezes</summary><p>Se o mesmo jogador fizer isso duas vezes, desrespeitando a preferência dos outros membros, ele será expulso da aliança. A regra existe para garantir que a rotatividade seja justa para todos.</p></details>
+        <details><summary>5️⃣ Quando o jogador da vez estiver ausente</summary><p>Se chegar a vez de um jogador e ele não estiver presente no leilão, ele não participa daquela disputa. O item fica aberto para disputa normal, e os outros membros poderão dar lances normalmente, inclusive cobrindo o lance de outro jogador.</p><div class="rule-highlight">➡️ Presente: tem preferência e ninguém pode cobrir seu lance.<br>➡️ Ausente: perde a preferência naquele momento e o item fica disponível para disputa normal.</div></details>
+        <details><summary>6️⃣ Objetivo da regra</summary><p>Tudo será feito seguindo a sequência de rotatividade, garantindo que todos tenham sua vez e sua preferência de escolha. A ideia é evitar brigas, discussões e injustiças. Cada um terá sua vez e, quando chegar sua vez, sua preferência será respeitada.</p></details>
+      </div>
+    </section>
+
+    <section id="galeria" class="section">
+      <div class="section-head"><div><p class="eyebrow">MEMÓRIAS</p><h2>Galeria da Casa</h2></div></div>
+      <p class="section-intro">Espaço para fotos da guilda, prints das guerras e personagens dos membros.</p>
+      <div class="gallery" id="gallery"></div>
+      <div class="gallery-admin admin-only"><h3>Adicionar foto / boneco</h3><div class="form-grid"><input id="galleryTitle" placeholder="Título da imagem"><input id="galleryFile" type="file" accept="image/*"><button class="btn primary" id="uploadGallery">Enviar foto</button></div><p class="muted tiny">Somente o R5 pode adicionar ou remover imagens.</p></div>
+
+    </section>
+  </main>
+
+  <div id="loginModal" class="modal hidden"><div class="modal-card"><button class="modal-close" id="closeLogin">×</button><p class="eyebrow">ÁREA RESTRITA</p><h2>Administrador / R5</h2><p class="muted">Somente o R5 pode alterar membros, Arcanjo, Kundun, recados e galeria.</p><input id="loginUser" autocomplete="username" placeholder="Usuário"><input id="loginPass" type="password" autocomplete="current-password" placeholder="Senha"><button class="btn primary full" id="doLogin">Entrar</button><p id="loginError" class="error"></p></div></div>
+  <footer><img src="assets/logo-casa-targaryen.png" alt=""><div><b>CASA TARGARYEN</b><span>MU Dark Epoch • O fogo e o sangue.</span></div><a href="https://chat.whatsapp.com/EHQRERp1FSy3QWNB6UEiRC" target="_blank" rel="noopener">WhatsApp da Guilda</a></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
